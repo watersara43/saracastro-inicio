@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A Fondo · Sara Castro</title>
-<meta name="description" content="Mentoría de ventas desde la identidad para closers y emprendedoras que ya venden. Sin guiones complejos, sin fórmulas para rebatir objeciones y sin urgencias inventadas.">
+<title>Comunidad A Fondo · Sara Castro</title>
+<meta name="description" content="Únete gratis a la comunidad de A Fondo. Un espacio de Sara Castro para emprendedores, profesionales de servicios y closers que quieren transformar su manera de vender.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.saracastro.es/AFondo">
-<meta property="og:title" content="A Fondo · Lleva tus ventas al siguiente nivel como consecuencia de liderarte">
-<meta property="og:description" content="Para closers y emprendedoras que ya venden. Mentoría de ventas desde la identidad con Sara Castro.">
+<meta property="og:title" content="Comunidad gratuita A Fondo · Sara Castro">
+<meta property="og:description" content="Un espacio para quienes quieren dejar de vender desde la necesidad y empezar a hacerlo desde su poder.">
 <meta property="og:image" content="https://www.saracastro.es/og-afondo.jpg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
@@ -30,506 +30,381 @@
     --btn-hover: #1a2a10;
     --btn-fg: #ffffff;
     --pill-bg: rgba(255,255,255,0.75);
+    --sky: #5abadc;
+    color-scheme: light;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { min-height: 100%; position: relative; }
+
+  html { scroll-behavior: smooth; }
 
   body {
-    min-height: 100%;
-    font-family: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: #f5f7f2;
     color: var(--fg-dark);
-    -webkit-font-smoothing: antialiased;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    padding-block: 0;
-    position: relative;
-    }
+    min-height: 100dvh;
+  }
 
-  .bg-canvas {
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #1a2a10 0%, #2e4420 55%, #3a5828 100%);
+    color: #fff;
+    padding: clamp(64px, 12vw, 110px) 20px clamp(56px, 10vw, 96px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
     position: absolute;
     inset: 0;
-    width: 100%;
-    z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(154,184,112,0.18) 0%, transparent 70%);
     pointer-events: none;
   }
 
-  .page {
+  .hero-inner {
     position: relative;
-    z-index: 1;
-    max-width: 880px;
+    max-width: 680px;
     margin: 0 auto;
-    padding-block: clamp(48px, 10vw, 80px) clamp(60px, 10vw, 100px);
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 0;
+    gap: 24px;
   }
 
-  /* Logo */
-  .logo-wrap { margin-bottom: 36px; }
-  .logo-img {
-    height: 150px;
-    width: auto;
-    filter: drop-shadow(0 2px 12px rgba(0,0,0,0.25));
+  .hero-logo {
+    width: clamp(130px, 36vw, 200px);
+    height: auto;
+    filter: drop-shadow(0 4px 16px rgba(0,0,0,0.35));
   }
 
-  /* Pill */
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--pill-bg);
-    border: 1px solid rgba(255,255,255,0.9);
-    border-radius: 100px;
-    padding: 9px 22px 9px 14px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: var(--fg-mid);
-    letter-spacing: 0.02em;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    margin-bottom: 32px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-  }
-  .pill-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    box-shadow: 0 0 6px 2px rgba(255, 220, 60, 0.7);
-    background: var(--pistachio-dark);
-    flex-shrink: 0;
-  }
-
-  /* Headline — directo sobre el fondo, sin caja */
-  .headline-wrap {
-    max-width: 860px;
-    width: 100%;
-    margin-bottom: 36px;
-    padding: 0 8px;
-  }
-
-  .headline {
-    font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    font-size: clamp(2.8rem, 6.4vw, 4.6rem);
-    line-height: 1.05;
-    color: #ffffff;
-    text-wrap: pretty;
-    white-space: normal;
-    margin-bottom: 16px;
-    text-shadow:
-      0 2px 4px rgba(0,0,0,0.9),
-      0 4px 24px rgba(0,0,0,0.75),
-      0 8px 48px rgba(0,0,0,0.5);
-  }
-
-  .headline em {
-    font-style: normal;
-    font-weight: 800;
-    color: #d4f0a0;
-  }
-
-  .sub {
-    font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(1.2rem, 3.5vw, 1.65rem);
-    color: rgba(255,255,255,0.92);
-    line-height: 1.55;
-    text-shadow: 0 1px 8px rgba(20,50,10,0.5), 0 1px 2px rgba(0,0,0,0.3);
-    white-space: normal;
-  }
-
-  /* Video */
-  .video-wrap {
-    width: 100%;
-    max-width: 660px;
-    aspect-ratio: 16 / 9;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 36px;
-    box-shadow: 0 12px 56px rgba(20,50,10,0.3), 0 3px 12px rgba(20,50,10,0.15);
-    border: 2px solid rgba(255,255,255,0.5);
-  }
-
-  .video-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
-
-  .video-placeholder {
-    width: 100%; height: 100%;
-    background: linear-gradient(135deg, #2e4420 0%, #1a2a10 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    color: rgba(255,255,255,0.55);
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  /* CTA */
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #e8ff00;
-    color: #0a0a0a;
-    text-decoration: none;
-    font-size: 1.05rem;
-    font-weight: 700;
-    padding: 18px 36px;
-    border-radius: 100px;
-    letter-spacing: 0.01em;
-    transition: background 0.18s, transform 0.14s, box-shadow 0.18s;
-    box-shadow: 0 4px 28px rgba(232,255,0,0.35), 0 1px 6px rgba(0,0,0,0.2);
-    margin-bottom: 14px;
-  }
-  .cta:hover { background: #d4eb00; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(232,255,0,0.4); }
-  .cta:active { transform: translateY(0); }
-  .cta-arrow { transition: transform 0.15s; font-size: 1.1rem; }
-  .cta:hover .cta-arrow { transform: translateX(3px); }
-
-  .note {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 0.03em;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.6), 0 2px 12px rgba(0,0,0,0.4);
-    background: rgba(0,0,0,0.25);
-    padding: 6px 14px;
-    border-radius: 100px;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-  .note-dot { width: 6px; height: 6px; border-radius: 50%; background: #d4f0a0; flex-shrink: 0; }
-
-  /* Countdown */
-  .countdown-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 28px;
-  }
-  .countdown-label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin: 0;
-  }
-  .countdown {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'Bricolage Grotesque', sans-serif;
-  }
-  .cd-block {
-    background: rgba(0,0,0,0.35);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 10px;
-    padding: 10px 16px;
-    display: flex;
-    align-items: baseline;
-    gap: 3px;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-  .cd-num {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #d4f0a0;
-    line-height: 1;
-    min-width: 2ch;
-    text-align: center;
-  }
-  .cd-unit {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: rgba(255,255,255,0.5);
-    text-transform: uppercase;
-  }
-  .cd-sep {
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: rgba(255,255,255,0.3);
-    line-height: 1;
-    padding-bottom: 4px;
-  }
-
-  /* Footer */
-  footer {
-    margin-top: 56px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.2);
-    width: 100%;
-    max-width: 660px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .footer-name {
-    font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 500;
-    font-size: 1rem;
-    letter-spacing: 0.01em;
-    color: rgba(255,255,255,0.9);
-    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
-  }
-  footer a {
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
     font-size: 0.72rem;
-    color: rgba(255,255,255,0.65);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pistachio);
+    margin-bottom: -8px;
   }
-  footer a:hover { color: rgba(255,255,255,0.9); }
 
-  @media (max-width: 520px) {
-    /* Móvil: cielo como la web de referencia, sin canvas (más ligero) */
-    .bg-canvas { display: none; }
-    html { background: #6b9048; }
-    body {
-      min-height: 100svh;
-      background:
-        radial-gradient(ellipse 70% 18% at 12% 14%, rgba(255,255,255,0.55), transparent 70%),
-        radial-gradient(ellipse 60% 14% at 92% 26%, rgba(255,255,255,0.45), transparent 70%),
-        linear-gradient(180deg, #4f97cc 0%, #6fb0dc 45%, #9fcfe9 78%, #8bba78 92%, #6b9048 100%);
-      padding-left: max(20px, env(safe-area-inset-left, 0px));
-      padding-right: max(20px, env(safe-area-inset-right, 0px));
-    }
-    .page { padding-block: 24px 28px; padding-inline: 0; }
-    .logo-wrap { margin-bottom: 18px; }
-    .logo-img { height: 84px; width: auto; }
-    .pill { font-size: 0.8rem; padding: 7px 14px 7px 10px; margin-bottom: 20px; }
-    .headline-wrap { padding: 0; margin-bottom: 24px; }
-    .headline {
-      font-size: clamp(2rem, 9.6vw, 2.6rem);
-      letter-spacing: -0.02em;
-      line-height: 1.08;
-      margin-bottom: 14px;
-      overflow-wrap: break-word;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.45), 0 4px 18px rgba(0,0,0,0.35);
-    }
-    .headline br, .sub br { display: none; }
-    .sub { font-size: 1.1rem; line-height: 1.4; }
-    .video-wrap { border-radius: 14px; margin-bottom: 24px; }
-    .cta {
-      width: 100%;
-      justify-content: center;
-      white-space: nowrap;
-      font-size: clamp(0.92rem, 4.2vw, 1.02rem);
-      padding: 18px 16px;
-      gap: 8px;
-    }
-    .note { margin-top: 4px; }
-    footer { margin-top: 36px; border-top-color: rgba(255,255,255,0.35); }
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    text-wrap: balance;
   }
-  @media (max-width: 370px) {
-    .pill { font-size: 0.72rem; white-space: nowrap; padding: 7px 12px 7px 9px; }
+
+  h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--pistachio);
   }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.65;
+    text-wrap: balance;
+    max-width: 560px;
+  }
+
+  /* ── CTA BTN ── */
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--pistachio);
+    color: var(--fg-dark);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1rem, 2.8vw, 1.15rem);
+    padding: 18px 36px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.18s, transform 0.14s, box-shadow 0.18s;
+    box-shadow: 0 6px 28px rgba(154,184,112,0.38);
+    text-align: center;
+  }
+  .btn-wa:hover { background: #b2d080; transform: translateY(-2px); box-shadow: 0 10px 36px rgba(154,184,112,0.45); }
+  .btn-wa:active { transform: translateY(0); }
+
+  .btn-wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  .hero-note {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── PILARES ── */
+  .pillars {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(48px, 9vw, 80px) 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .pillars-head {
+    text-align: center;
+  }
+
+  .pillars-head h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--fg-dark);
+    text-wrap: balance;
+  }
+
+  .pillars-head p {
+    margin-top: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--fg-light);
+    line-height: 1.6;
+  }
+
+  .pillar-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    list-style: none;
+  }
+
+  .pillar {
+    background: #fff;
+    border: 1px solid rgba(154,184,112,0.25);
+    border-radius: 16px;
+    padding: 24px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(30,60,20,0.06);
+  }
+
+  .pillar-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .pillar-text h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--fg-dark);
+    margin-bottom: 5px;
+  }
+
+  .pillar-text p {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--fg-light);
+    line-height: 1.55;
+  }
+
+  /* ── MANIFIESTO ── */
+  .manifesto {
+    background: linear-gradient(135deg, #1a2a10 0%, #2e4420 100%);
+    color: #fff;
+    padding: clamp(48px, 9vw, 80px) 20px;
+    text-align: center;
+  }
+
+  .manifesto-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .manifesto h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .manifesto h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--pistachio);
+  }
+
+  .manifesto p {
+    font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+  }
+
+  .manifesto strong {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    padding: clamp(56px, 10vw, 96px) 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cta-final h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--fg-dark);
+    text-wrap: balance;
+  }
+
+  .cta-final h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--pistachio-dark);
+  }
+
+  .cta-final p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--fg-light);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(154,184,112,0.2);
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fg-light);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  footer a { color: var(--fg-light); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer nav { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 </style>
 </head>
 <body>
 
-<canvas class="bg-canvas" id="bg"></canvas>
-
-<div class="page">
-
-  <div class="logo-wrap">
-    <img class="logo-img" width="172" height="150" src="/logo-a-fondo.png" alt="Sara Castro · A FONDO! · Consultoría de Ventas">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <img class="hero-logo" src="/img/logo-a-fondo.png" alt="Logo A Fondo · Consultoría de ventas de Sara Castro">
+    <p class="eyebrow">Comunidad gratuita · A Fondo</p>
+    <h1>Bienvenidx a la comunidad gratuita <em>de A Fondo</em> ❤️</h1>
+    <p class="hero-sub">Un espacio creado por Sara Castro para emprendedorxs, profesionales de servicios y closers que quieren transformar su manera de vender.</p>
+    <a class="btn-wa" data-lead="comunidad" href="https://chat.whatsapp.com/LquNqSfmQPj9tQR3sqsKfj" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+      Quiero entrar gratis al WhatsApp
+    </a>
+    <p class="hero-note">Acceso gratuito · Comunidad A Fondo de Sara Castro</p>
   </div>
+</section>
 
-  <div class="pill">
-    <span class="pill-dot"></span>
-    Black Friday · Solo hasta el 29 de noviembre
-  </div>
-
-  <div class="headline-wrap">
-    <h1 class="headline">
-      Este Black Friday <br>no hago rebajas, <br><em>subo el nivel</em>
-    </h1>
-    <p class="sub">
-      Accede ahora a A Fondo con un precio, formato <br>y bonus totalmente nuevos y exclusivos.
-    </p>
-  </div>
-
-  <div class="video-wrap">
-    <iframe src="https://www.youtube.com/embed/qVLLsrBS9aA?rel=0&modestbranding=1" allowfullscreen loading="lazy"></iframe>
-  </div>
-
-  <div class="countdown-wrap">
-    <p class="countdown-label">Puedes aprovechar hasta</p>
-    <div class="countdown" id="countdown">
-      <div class="cd-block"><span class="cd-num" id="cd-h">00</span><span class="cd-unit">h</span></div>
-      <div class="cd-sep">:</div>
-      <div class="cd-block"><span class="cd-num" id="cd-m">00</span><span class="cd-unit">m</span></div>
-      <div class="cd-sep">:</div>
-      <div class="cd-block"><span class="cd-num" id="cd-s">00</span><span class="cd-unit">s</span></div>
+<!-- PILARES -->
+<section>
+  <div class="pillars">
+    <div class="pillars-head">
+      <p class="eyebrow" style="color:var(--pistachio-dark)">Qué encontrarás aquí</p>
+      <h2>Aquí comparto contigo</h2>
+      <p>Contenido práctico y directo para transformar tu manera de vender, semana a semana.</p>
     </div>
+    <ul class="pillar-list">
+      <li class="pillar">
+        <span class="pillar-icon">✨</span>
+        <div class="pillar-text">
+          <h3>Mentalidad y estado interno</h3>
+          <p>Aprende a reconocer los patrones y creencias que condicionan tus ventas.</p>
+        </div>
+      </li>
+      <li class="pillar">
+        <span class="pillar-icon">🔥</span>
+        <div class="pillar-text">
+          <h3>Psicología de ventas</h3>
+          <p>Entiende cómo piensa y decide un cliente, más allá de las técnicas tradicionales.</p>
+        </div>
+      </li>
+      <li class="pillar">
+        <span class="pillar-icon">🎯</span>
+        <div class="pillar-text">
+          <h3>Discovery, objeciones y cierres</h3>
+          <p>Preguntas, herramientas y reflexiones para mejorar tus conversaciones comerciales.</p>
+        </div>
+      </li>
+      <li class="pillar">
+        <span class="pillar-icon">🧠</span>
+        <div class="pillar-text">
+          <h3>Autoridad y seguridad</h3>
+          <p>Deja de buscar aprobación y empieza a comunicar tu valor con más certeza.</p>
+        </div>
+      </li>
+      <li class="pillar">
+        <span class="pillar-icon">💬</span>
+        <div class="pillar-text">
+          <h3>Contenido y aprendizajes de A Fondo</h3>
+          <p>Ideas prácticas que puedes aplicar tanto en tus ventas como en tu desarrollo personal.</p>
+        </div>
+      </li>
+    </ul>
   </div>
+</section>
 
-  <a href="https://wa.me/34694283962?text=Hola%20Sara%2C%20vengo%20del%20v%C3%ADdeo%20Black%20Friday%20y%20quiero%20estar%20dentro%20de%20A%20Fondo" class="cta" data-lead="whatsapp" target="_blank" rel="noopener">
-    Mantén pulsado para escribirme
-    <span class="cta-arrow">↗</span>
-  </a>
-
-  <div class="note">
-    <span class="note-dot"></span>
-    Oportunidad disponible hasta el 29/11 a las 00:00
+<!-- MANIFIESTO -->
+<section class="manifesto">
+  <div class="manifesto-inner">
+    <h2>No necesitas convencer más. <em>Necesitas vender desde otro lugar.</em></h2>
+    <p>No se trata de manipular, presionar ni conseguir un sí a cualquier precio.</p>
+    <p><strong>Se trata de comprender, conectar y liderar desde la integridad.</strong></p>
+    <p>Tu estado interno es tu responsabilidad. Tu manera de vender también puede transformarse.</p>
   </div>
+</section>
 
-  <footer>
-    <span class="footer-name">Sara Castro</span>
-    <a href="/aviso-legal">Términos y Condiciones</a>
-  </footer>
+<!-- CTA FINAL -->
+<section>
+  <div class="cta-final">
+    <h2>¿Te vienes <em>A Fondo</em>?</h2>
+    <p>Únete gratis a una comunidad de personas que, como tú, quieren dejar de vender desde la necesidad y empezar a hacerlo desde su poder.</p>
+    <a class="btn-wa" data-lead="comunidad" href="https://chat.whatsapp.com/LquNqSfmQPj9tQR3sqsKfj" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+      Quiero entrar gratis al WhatsApp
+    </a>
+    <p style="font-size:0.8rem;color:var(--fg-light);font-weight:600">Acceso gratuito · Comunidad A Fondo de Sara Castro</p>
+  </div>
+</section>
 
-</div>
+<footer>
+  <p>© 2026 Sara Castro · <a href="/a-fondo">Conoce A Fondo</a></p>
+  <nav>
+    <a href="/aviso-legal">Aviso legal</a>
+    <a href="/privacidad">Política de privacidad</a>
+    <a href="/cookies">Política de cookies</a>
+  </nav>
+</footer>
 
-<script>
-(function() {
-  const canvas = document.getElementById('bg');
-  const ctx = canvas.getContext('2d');
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = document.documentElement.scrollHeight;
-    draw();
-  }
-
-  function draw() {
-    const W = canvas.width, H = canvas.height;
-
-    const sky = ctx.createLinearGradient(0, 0, 0, H * 0.62);
-    sky.addColorStop(0,   '#5fa8d8');
-    sky.addColorStop(0.4, '#89c4e8');
-    sky.addColorStop(1,   '#c8e8f4');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
-
-    // Colinas lejanas
-    ctx.beginPath();
-    ctx.moveTo(0, H * 0.58);
-    ctx.bezierCurveTo(W*0.15, H*0.5, W*0.35, H*0.56, W*0.5, H*0.52);
-    ctx.bezierCurveTo(W*0.65, H*0.48, W*0.82, H*0.56, W, H*0.5);
-    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-    const hillFar = ctx.createLinearGradient(0, H*0.5, 0, H*0.65);
-    hillFar.addColorStop(0, '#8bba78');
-    hillFar.addColorStop(1, '#6fa05a');
-    ctx.fillStyle = hillFar;
-    ctx.fill();
-
-    // Pradera
-    ctx.beginPath();
-    ctx.moveTo(0, H * 0.68);
-    ctx.bezierCurveTo(W*0.2, H*0.63, W*0.45, H*0.7, W*0.6, H*0.65);
-    ctx.bezierCurveTo(W*0.75, H*0.6, W*0.88, H*0.68, W, H*0.64);
-    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-    const meadow = ctx.createLinearGradient(0, H*0.63, 0, H);
-    meadow.addColorStop(0,   '#9ab870');
-    meadow.addColorStop(0.4, '#85a85a');
-    meadow.addColorStop(1,   '#6b9048');
-    ctx.fillStyle = meadow;
-    ctx.fill();
-
-    // Primer plano
-    ctx.beginPath();
-    ctx.moveTo(0, H * 0.84);
-    ctx.bezierCurveTo(W*0.3, H*0.78, W*0.6, H*0.86, W, H*0.8);
-    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
-    const fg = ctx.createLinearGradient(0, H*0.8, 0, H);
-    fg.addColorStop(0, '#7ea854');
-    fg.addColorStop(1, '#5a8838');
-    ctx.fillStyle = fg;
-    ctx.fill();
-
-    drawClouds(W, H);
-  }
-
-  function drawCloud(x, y, scale, alpha) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    const g = ctx.createRadialGradient(0, 0, 10, 0, -20, 120);
-    g.addColorStop(0,   'rgba(255,255,255,0.98)');
-    g.addColorStop(0.6, 'rgba(240,248,255,0.92)');
-    g.addColorStop(1,   'rgba(210,235,255,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(0,   0,  52, 0, Math.PI*2);
-    ctx.arc(55, -12, 44, 0, Math.PI*2);
-    ctx.arc(-50, -8, 40, 0, Math.PI*2);
-    ctx.arc(28, -40, 36, 0, Math.PI*2);
-    ctx.arc(-20,-38, 30, 0, Math.PI*2);
-    ctx.arc(90,  -4, 34, 0, Math.PI*2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawClouds(W, H) {
-    drawCloud(W*0.08,  H*0.14, 1.1,  0.92);
-    drawCloud(W*0.05,  H*0.26, 0.85, 0.80);
-    drawCloud(-W*0.02, H*0.08, 0.7,  0.70);
-    drawCloud(W*0.18,  H*0.32, 0.65, 0.65);
-    drawCloud(W*0.78,  H*0.12, 1.05, 0.90);
-    drawCloud(W*0.88,  H*0.24, 0.80, 0.78);
-    drawCloud(W*0.95,  H*0.06, 0.65, 0.68);
-    drawCloud(W*0.72,  H*0.30, 0.60, 0.60);
-    const haze = ctx.createRadialGradient(W*0.5, H*0.22, 20, W*0.5, H*0.22, W*0.38);
-    haze.addColorStop(0,   'rgba(255,255,255,0.22)');
-    haze.addColorStop(0.5, 'rgba(220,240,255,0.08)');
-    haze.addColorStop(1,   'rgba(255,255,255,0)');
-    ctx.fillStyle = haze;
-    ctx.fillRect(0, 0, W, H*0.5);
-  }
-
-  var mq = window.matchMedia('(max-width: 520px)');
-  var t;
-  function safeResize() { if (mq.matches) return; clearTimeout(t); t = setTimeout(resize, 120); }
-  window.addEventListener('resize', safeResize);
-  window.addEventListener('load', safeResize);
-  if (!mq.matches) resize();
-})();
-</script>
+<script src="/consent.js" defer></script>
 <script src="/lead.js" defer></script>
-<script>
-  (function() {
-    // Cuenta atrás hasta 29 noviembre 2026 a las 00:00 hora Madrid
-    var deadline = new Date('2026-11-30T00:00:00+01:00').getTime();
-    var h = document.getElementById('cd-h');
-    var m = document.getElementById('cd-m');
-    var s = document.getElementById('cd-s');
-    function pad(n) { return n < 10 ? '0' + n : '' + n; }
-    function tick() {
-      var now = Date.now();
-      var diff = deadline - now;
-      if (diff <= 0) {
-        if (h) h.textContent = '00';
-        if (m) m.textContent = '00';
-        if (s) s.textContent = '00';
-        return;
-      }
-      var totalSec = Math.floor(diff / 1000);
-      var ss = totalSec % 60;
-      var mm = Math.floor(totalSec / 60) % 60;
-      var hh = Math.floor(totalSec / 3600);
-      if (h) h.textContent = pad(hh);
-      if (m) m.textContent = pad(mm);
-      if (s) s.textContent = pad(ss);
-    }
-    tick();
-    setInterval(tick, 1000);
-  })();
-</script>
 </body>
 </html>
